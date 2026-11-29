@@ -14,6 +14,10 @@ AI 智能体开起来容易，在生产里跑好很难。90% 的软件从业者�
 
 **关键词：** AgentOps、DevOps、CI/CD、多智能体、流程编排、沙箱测试、独立审查、可观测、MCP
 
+<a href="images/poster.zh.jpg"><img src="images/poster.zh.jpg" width="300" alt="一页海报"></a>
+
+**一页海报** · [English](images/poster.en.jpg)
+
 ![目标流水线九段，以及每一段做到哪](images/pipeline.zh.svg)
 
 | 目录 | |

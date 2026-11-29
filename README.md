@@ -14,6 +14,10 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **Keywords:** AgentOps, DevOps, CI/CD, multi-agent systems, workflow orchestration, sandboxed testing, independent review, observability, MCP
 
+<a href="images/poster.en.jpg"><img src="images/poster.en.jpg" width="300" alt="One-page poster of the study"></a>
+
+**One-page poster** · [中文](images/poster.zh.jpg)
+
 ![Target pipeline in nine stages, with the state of each](images/pipeline.en.svg)
 
 | Contents | |
