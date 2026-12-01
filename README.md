@@ -10,7 +10,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **The purpose of this project is to build that pipeline and to measure it**, from prototype to production, on two tracks: (A) business workflows that use AI, and (B) the AI coding agents that build software. It is assembled from existing tools (n8n, Langflow, Langfuse, PostgreSQL, Grafana, Docker, MCP) with Claude Code, Codex and OpenCode as workers.
 
-**The project is in progress.** Of nine pipeline stages, four work today, four work in part and one has not started ([section 3](#3-the-pipeline-target-and-current-state)). On track B, 19 real jobs ran over 28–29 November 2026; each change of the last three passed through a locked claim, static checks, an offline test container and a review by an agent from another vendor, with an independent verdict in two to four minutes. On track A, a synthetic intake workflow blocks unapproved writes and turns three simultaneous submissions into one.
+**The project is in progress.** Of nine pipeline stages, four work today, four work in part and one has not started ([section 3](#3-the-pipeline-target-and-current-state)). On track B, 19 real jobs ran over 28–29 November 2026; each change of the last three passed through a locked claim, static checks, an offline test container and a review by an agent from another vendor, with an independent verdict in two to four minutes. On track A, a synthetic intake workflow blocks unapproved writes and turns three simultaneous submissions into one; its release route, with staging, regression and automatic rollback, has been drilled. A weekly check of three live AI demos runs on a schedule and reports what failed and why.
 
 **Keywords:** AgentOps, DevOps, CI/CD, multi-agent systems, workflow orchestration, sandboxed testing, independent review, observability, MCP
 
@@ -55,8 +55,8 @@ This lab belongs to a series of technology studies. Each one takes a technology 
 | O3 | Independent review: another vendor, isolated from the writer's report | Isolation checks; real jobs both ways | 73 + 15 checks, 3 jobs — **met, small sample, one stated exception** |
 | O4 | Approval and idempotent writes in business workflows | Unapproved, repeated and conflicting submissions | No unapproved write; three submissions gave one record — **met on synthetic data** |
 | O5 | Traceability and cost, without conversation text | Events, traces, tokens per call | Every claim and verdict recorded; opening context reduced by 52% and 70% — **met** |
-| O6 | Scheduled and event-triggered runs | A business workflow on a timer, unattended | Internal collectors run on timers; the business workflow has not — **partly met** |
-| O7 | Repeatable release with environments and rollback | Rebuild from versioned configuration; one rollback with regression | Configuration and publishing are scripted; rollback not tried — **partly met** |
+| O6 | Scheduled and event-triggered runs | A business workflow on a timer, unattended | Internal collectors run on timers; the weekly check of three live demos ran unattended on 30 November; the business workflow has fired on a timer in staging only — **partly met** |
+| O7 | Repeatable release with environments and rollback | Rebuild from versioned configuration; one rollback with regression | Staging, 13 regression cases, a smoke test and automatic rollback, drilled with two broken versions — **met for one workflow** |
 | O8 | Scale and cloud comparison | Load of many agents; local against AWS and Azure | **Not started** |
 
 ## 2 What the pipeline gives an organisation
@@ -72,6 +72,8 @@ A factory line does not depend on one careful worker. Each station does one thin
 | Who did what, and when? | A live board and an event record show every claim, change and verdict | [4.2](#42-architecture) |
 | Are we tied to one supplier? | Three agent tools, on models from two vendors so far, use the same board; each can be replaced | [4.2](#42-architecture) |
 | Can it write to our systems by mistake? | Business writes need an approval and happen once, even if submitted several times | [5.6](#56-track-a-approval-gated-business-workflow) |
+| What if a release goes wrong? | It is tested in staging, checked again after release, and put back automatically if that check fails | [5.7](#57-release-rollback-and-live-checks) |
+| Will we know when something breaks later? | A weekly check uses the live demos for real and sends one summary that separates account faults from code faults | [5.7](#57-release-rollback-and-live-checks) |
 | What does it cost? | Usage is recorded per job and traced step by step | [5.5](#55-cost) |
 | What is left for people? | Write the job, read the verdict, decide. The worker agents cannot merge or publish | [4.3](#43-gates) |
 
@@ -87,12 +89,12 @@ The figure at the top is the target. This table is the state today; a stage coun
 |---|---|---|---|---|
 | 1 Intake | A job is written once, queued and claimed by one worker | n8n forms, PostgreSQL | Working | — |
 | 2 Build | Agents change code in their own working copy, under version control | Claude Code, Codex, OpenCode, Git, MCP | Working | — |
-| 3 Test | Every change is tested before anyone reviews it | Static checks, Docker | Working, two projects | More projects; rejection on a real job |
+| 3 Test | Every change is tested before anyone reviews it | Static checks, Docker | Working, two projects | Jobs on the two projects connected since; rejection on a real job |
 | 4 Review | Independent judgement against the written job | Cross-vendor agents, read-only copy | Working | Larger sample |
-| 5 Release | Rebuild and publish from versioned configuration | Docker Compose, scripted publish of workflows, schema and dashboards | Part | Separate environments, automatic release |
-| 6 Run | Start by hand, by form, by event or on a schedule | n8n triggers, dispatcher | Part | A business workflow on a timer, unattended |
-| 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana | Part | Alerts |
-| 8 Recover | Time-outs, retries, hand-back, rollback | Dispatcher, hand-back form | Part | Version rollback with regression |
+| 5 Release | Rebuild and publish from versioned configuration | Docker Compose, release script, GitHub Actions | Part: staging, regression and release for one workflow | The same route for the other flows; automatic release |
+| 6 Run | Start by hand, by form, by event or on a schedule | n8n triggers, dispatcher, GitHub Actions | Part: a weekly live check runs unattended | The business workflow on a timer in its live environment |
+| 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana, GitHub Issues | Part: traces, board and alerts | More rounds, to measure false alarms |
+| 8 Recover | Time-outs, retries, hand-back, rollback | Dispatcher, hand-back form, release script | Part: version rollback drilled on one workflow | The other flows; recovery from a real failed release |
 | 9 Scale | Many agents; local against cloud | AWS, Azure (candidates) | Planned | All of it |
 
 **Track A, business AI workflows.** A synthetic message arrives; a workflow agent extracts the fields; fixed rules check them; a person approves; the result is written once to a simulated business system. n8n orchestrates, Langflow runs the extraction on a local model, Langfuse records the calls.
@@ -218,7 +220,28 @@ Run on synthetic input with a local model; the target is a simulated ledger.
 | Same identifier, different content | Reported as a conflict |
 | Rebuild the ledger and Langflow containers | Data and flow kept |
 | Find the run in Langfuse | Found by session |
-| Scheduled run · version rollback | Not tried yet |
+| Fire on a timer in staging | Four times: three locally, once on GitHub's machines |
+
+### 5.7 Release, rollback and live checks
+
+The track A workflow goes through a release script: a version is frozen with a fingerprint, run in a throwaway staging environment without internet access or real secrets, published, smoke-tested, and put back if the smoke test fails. Drilled on 29 November 2026.
+
+| Test | Result |
+|---|---|
+| Regression in staging | Version 1: 12 of 12; version 2: 13 of 13. The case added for version 2 stops version 1 |
+| The same regression on GitHub's machines | Passed, 2 min 19 s |
+| **Broken version A:** a check removed | Two cases failed in staging; release refused |
+| **Broken version B:** works only in staging | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after the probe was fixed |
+| Roll back by hand, then release again | 18 s and 20 s |
+
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (101) run on every push.
+
+| Test | Result |
+|---|---|
+| First scheduled run, 30 November 2026 | 19 of 20 checks passed; the failure is a missing cloud permission, reported as an account fault, not a code fault |
+| Doors | All three sites turned away visitors without sign-in, and calls that go around the gateway |
+| A round that does not happen | Shown in red on the board |
+| From alert to job (drill: planted alert, real job, the twentieth) | Changed in two minutes, 87 tests passed offline, passed cross-vendor review, under four minutes in all |
 
 ## 6 Findings
 
@@ -227,6 +250,7 @@ Run on synthetic input with a local model; the target is a simulated ledger.
 3. **Attribution must be designed in.** An agent edited files through a shell command, and the dispatcher could not tell whose change it was. It stopped taking new jobs, which was the safe outcome. Agents now have to use their edit tool.
 4. **Environment limits look like failures.** One agent's sandbox refused to start the test runner and the job was reported as blocked. Tests belong to the container, so this no longer blocks a job.
 5. **Isolation saves money.** Removing tools a reviewer should not have also removed most of its opening context.
+6. **A health probe has to ask the right question.** The first automatic rollback took 254 seconds: the probe asked an address that depends on another service, and read that service's error as "still starting". It now asks only which version is running.
 
 ## 7 Limitations
 
@@ -235,6 +259,8 @@ Run on synthetic input with a local model; the target is a simulated ledger.
 - **Different vendors are not fully independent.** Models agree on wrong answers more often than chance, and shared providers and architectures increase this; the more accurate models correlate even across providers [5]. Cross-vendor review lowers the risk without removing it, which is why tests and a person remain.
 - **Agents write the tests.** A test can look better than it is. The reviewer is told to check for this.
 - **The rejection path is only partly proven.** Failing tests were rejected in fault injection; no real job has failed there yet. A restart in the middle of a test run has not been tried.
+- **The release route covers one workflow.** Staging uses a stand-in for the model step, so it shows that the workflow handles an answer, not that the extraction is right. The rollbacks were drills.
+- **Few rounds of live checks.** The false-alarm rate is not known yet.
 - **Reviewer exception.** The Codex reviewer still sees the user's general instruction file. It contains nothing about the job.
 - **Posting and reading were partly delegated.** In the latest runs an AI assistant posted the jobs and read the verdicts on the person's instruction; publishing to other projects stayed with the person.
 - **Writers are constrained by rules and sandboxes, not by a container.** A writer that set out to misbehave could read more of the machine than its job needs.
@@ -245,9 +271,9 @@ Run on synthetic input with a local model; the target is a simulated ledger.
 | Phase | Content | State |
 |---|---|---|
 | 0 Study design | Survey, tool choice, boundaries, acceptance measures | Done |
-| 1 Local experiment | Business workflow by hand and by form; agents connected over MCP | Done, except the timed run |
-| 2 AgentOps and observability | Traces, board, cross-vendor review, isolation, cost per call | Mostly done; alerts and a larger sample with seeded defects remain |
-| 3 DevOps and CI/CD | Automatic tests before review; scripted release | In progress; environments, automatic release, rollback with regression |
+| 1 Local experiment | Business workflow by hand and by form; agents connected over MCP | Done, except the timed run in the live environment |
+| 2 AgentOps and observability | Traces, board, cross-vendor review, isolation, cost per call | Mostly done; the false-alarm rate and a larger sample with seeded defects remain |
+| 3 DevOps and CI/CD | Automatic tests before review; scripted release | In progress; staging, regression, release and rollback work for one workflow; the other flows and automatic release remain |
 | 4 Cloud and scale | Local against AWS and Azure; a load of many agents; data-residency boundary | Not started |
 | 5 Demonstration | Short demo for engineers and for management | Not started |
 
