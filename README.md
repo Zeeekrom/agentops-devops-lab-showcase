@@ -88,7 +88,7 @@ The figure at the top is the target. This table is the state today; a stage coun
 | Stage | Purpose | Tools | State | What is missing |
 |---|---|---|---|---|
 | 1 Intake | A job is written once, queued and claimed by one worker | n8n forms, PostgreSQL | Working | — |
-| 2 Build | Agents change code in their own working copy, under version control | Claude Code, Codex, OpenCode, Git, MCP | Working | — |
+| 2 Build | Agents change code in their own working copy, under version control | Claude Code, Codex, OpenCode, Git, MCP | Working (plus main-branch workspace fast-forward sync) | — |
 | 3 Test | Every change is tested before anyone reviews it | Static checks, Docker | Working, two projects | Jobs on the two projects connected since; rejection on a real job |
 | 4 Review | Independent judgement against the written job | Cross-vendor agents, read-only copy | Working | Larger sample |
 | 5 Release | Rebuild and publish from versioned configuration | Docker Compose, release script, GitHub Actions | Part: staging, regression and release for one workflow | The same route for the other flows; automatic release |
@@ -234,7 +234,7 @@ The track A workflow goes through a release script: a version is frozen with a f
 | **Broken version B:** works only in staging | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after the probe was fixed |
 | Roll back by hand, then release again | 18 s and 20 s |
 
-Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (101) run on every push.
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (108, including workspace fast-forward sync and dependency-drift guards verified on 6 December across simulated sync, diverged-branch halt and missing-image halt) run on every push.
 
 | Test | Result |
 |---|---|
