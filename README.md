@@ -1,6 +1,6 @@
 # AgentOps & DevOps Engineering Lab
 
-[![English](https://img.shields.io/badge/English-1B5E20?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9e9e9e?style=flat-square)](README.zh-CN.md)
+[![English](https://img.shields.io/badge/English-1B5E20?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9e9e9e?style=flat-square)](README.zh-CN.md) [![5-Min Demo](https://img.shields.io/badge/5--Min%20Demo-0D47A1?style=flat-square)](DEMO.md)
 
 **From AI prototype to production: a DevOps pipeline for AI workflows and AI agents**
 
@@ -93,7 +93,7 @@ The figure at the top is the target. This table is the state today; a stage coun
 | 4 Review | Independent judgement against the written job | Cross-vendor agents, read-only copy | Working | Larger sample |
 | 5 Release | Rebuild and publish from versioned configuration | Docker Compose, release script, GitHub Actions | Part: staging, regression and release for one workflow | The same route for the other flows; automatic release |
 | 6 Run | Start by hand, by form, by event or on a schedule | n8n triggers, dispatcher, GitHub Actions | Part: a weekly live check runs unattended | The business workflow on a timer in its live environment |
-| 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana, GitHub Issues | Part: traces, board and alerts | More rounds, to measure false alarms |
+| 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana, GitHub Issues, Context Graph | Working in part: traces, board, alerts and v1 context graph | More patrol rounds to measure false alarms |
 | 8 Recover | Time-outs, retries, hand-back, rollback | Dispatcher, hand-back form, release script | Part: version rollback drilled on one workflow | The other flows; recovery from a real failed release |
 | 9 Scale | Many agents; local against cloud | AWS, Azure (candidates) | Planned | All of it |
 
@@ -207,6 +207,19 @@ One job used 757k input tokens. Per-call records show 14 calls that each re-sent
 
 Claude Code reviews were metered at 0.06–0.11 US dollars each at list API prices, run under a subscription.
 
+**Context graph A/B test (7 December 2026).** A read-only context graph built from the live board database (419 nodes across projects, pending decisions, recent items, tasks, workers, sessions and modified files; 428 edges; exposed via `search_nodes` and `open_nodes` MCP tools and a Grafana Node Graph view of 152 core nodes and 161 edges) was tested on an identical handoff task in clean copies of the same commit:
+
+| Metric (same handoff task, Claude Code) | Without context graph | With context graph | Change |
+|---|---|---|---|
+| Turns / duration | 18 turns / 61 s | 16 turns / 56 s | −11% / −8% |
+| Total tool calls | 17 | 15 | −12% |
+| Local exploration calls (`Bash` + `Read` + `Grep` + `Glob`) | 12 (`Bash` 7, `Read` 4, `Glob` 1) | 8 (`Bash` 1, `Read` 2, `Grep` 3, `Glob` 2) | **−33%** (`Bash` −86%, `Read` −50%) |
+| Graph MCP calls | 0 | 2 (`search_nodes` 1, `open_nodes` 1) | +2 |
+| Input tokens (cached) / output tokens | 503k (452k) / 5,849 | 502k (452k) / 6,006 | ~0% (see below) |
+| Accuracy on historical task facts | Missed 1 changed test file; misstated 1 review task as no-edit | All 9 tasks' `result_ref`, test status and review edges matched board records | **Higher fidelity** |
+
+Input tokens stayed flat (~502k) because 90% of input tokens are cached opening-context repeats across turns and unmerged git commits still required reading local status files; the measurable win in v1 is fewer local shell/read round trips and accurate retrieval of historical task metadata older than the 7-day board window.
+
 ### 5.6 Track A: approval-gated business workflow
 
 Run on synthetic input with a local model; the target is a simulated ledger.
@@ -234,11 +247,11 @@ The track A workflow goes through a release script: a version is frozen with a f
 | **Broken version B:** works only in staging | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after the probe was fixed |
 | Roll back by hand, then release again | 18 s and 20 s |
 
-Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (108, including workspace fast-forward sync and dependency-drift guards verified on 6 December across simulated sync, diverged-branch halt and missing-image halt) run on every push.
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. A standalone 5-minute walkthrough with sanitized logs is in [DEMO.md](DEMO.md) ([中文演示实录](DEMO.zh-CN.md)). The unit tests of this lab (108, including workspace fast-forward sync and dependency-drift guards verified on 6 December across simulated sync, diverged-branch halt and missing-image halt) run on every push.
 
 | Test | Result |
 |---|---|
-| First scheduled run, 30 November 2026 | 19 of 20 checks passed; the failure is a missing cloud permission, reported as an account fault, not a code fault |
+| Three patrol rounds (29 Nov, 30 Nov, 7 Dec 2026) | 19 of 20 checks passed in all three rounds (60–68 s live run, 9 LLM calls); the sole failure is a missing cloud permission, consistently classified as an account fault in one summary issue |
 | Doors | All three sites turned away visitors without sign-in, and calls that go around the gateway |
 | A round that does not happen | Shown in red on the board |
 | From alert to job (drill: planted alert, real job, the twentieth) | Changed in two minutes, 87 tests passed offline, passed cross-vendor review, under four minutes in all |
@@ -275,9 +288,9 @@ Once a week, GitHub Actions uses three live AI demos the way a visitor would, ca
 | 2 AgentOps and observability | Traces, board, cross-vendor review, isolation, cost per call | Mostly done; the false-alarm rate and a larger sample with seeded defects remain |
 | 3 DevOps and CI/CD | Automatic tests before review; scripted release | In progress; staging, regression, release and rollback work for one workflow; the other flows and automatic release remain |
 | 4 Cloud and scale | Local against AWS and Azure; a load of many agents; data-residency boundary | Not started |
-| 5 Demonstration | Short demo for engineers and for management | Not started |
+| 5 Demonstration | Short demo for engineers and for management | **Done for Track A / Patrol:** self-contained 5-minute walkthrough published ([DEMO.md](DEMO.md)) |
 
-A shared context graph that agents can query is planned alongside phase 2.
+The queryable shared context graph (v1) is implemented and A/B tested alongside phase 2; phase 2 of the graph (git commit history and cross-tool handoff index) remains planned.
 
 ## References
 
