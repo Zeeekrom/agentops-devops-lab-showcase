@@ -29,7 +29,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 | [3 The pipeline: target and current state](#3-the-pipeline-target-and-current-state) | Nine stages, two tracks, what is done and what is not |
 | [4 System design](#4-system-design) | In brief |
 | [5 Evaluation](#5-evaluation) | Tests, evidence, cost and the risk precheck |
-| [6 Findings](#6-findings) · [7 Limitations](#7-limitations) | What failed, what is not shown |
+| [6 Findings](#6-findings) · [7 Limitations](#7-limitations) · [8 Roadmap](#8-roadmap) | What failed, what is not shown, what comes next |
 
 ## 1 Introduction
 
@@ -235,6 +235,19 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 - **Posting and reading were partly delegated.** In the latest runs an AI assistant posted the jobs and read the verdicts on the person's instruction; publishing to other projects stayed with the person.
 - **Writers are constrained by rules and sandboxes, not by a container.** A writer that set out to misbehave could read more of the machine than its job needs.
 - Survey [2] comes from a company that sells code verification tools.
+
+## 8 Roadmap
+
+| Phase | Content | State |
+|---|---|---|
+| 0 Study design | Survey, tool choice, boundaries, acceptance measures | Done |
+| 1 Local experiment | Business workflow by hand and by form; agents connected over MCP | Done, except the timed run in the live environment |
+| 2 AgentOps and observability | Traces, board, cross-vendor review, isolation, cost per call | Mostly done; the false-alarm rate and a larger sample remain |
+| 3 DevOps and CI/CD | Automatic tests before review; scripted release | In progress; release and rollback work for one workflow |
+| 4 Cloud and scale | Local against cloud; a load of many agents | Not started |
+| 5 Demonstration | Short demo for engineers and for management | **Done for Track A / Patrol** |
+
+The queryable shared context graph (v1) is implemented and A/B tested alongside phase 2; phase 2 of the graph remains planned.
 
 ## References
 
