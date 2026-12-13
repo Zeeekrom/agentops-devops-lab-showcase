@@ -12,6 +12,8 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **The project is in progress.** Of nine pipeline stages, four work today, four work in part and one has not started ([section 3](#3-the-pipeline-target-and-current-state)). On track B, 19 real jobs ran over 28–29 November 2026; each change of the last three passed through a locked claim, static checks, an offline test container and a review by an agent from another vendor, with an independent verdict in two to four minutes. On track A, a synthetic intake workflow blocks unapproved writes and turns three simultaneous submissions into one; its release route, with staging, regression and automatic rollback, has been drilled. A weekly check of three live AI demos runs on a schedule and reports what failed and why.
 
+**Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)).
+
 **Keywords:** AgentOps, DevOps, CI/CD, multi-agent systems, workflow orchestration, sandboxed testing, independent review, observability, MCP
 
 <a href="images/poster.en.jpg"><img src="images/poster.en.jpg" width="300" alt="One-page poster of the study"></a>
@@ -26,7 +28,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 | [2 What the pipeline gives an organisation](#2-what-the-pipeline-gives-an-organisation) | In plain words, no technical background needed |
 | [3 The pipeline: target and current state](#3-the-pipeline-target-and-current-state) | Nine stages, two tracks, what is done and what is not |
 | [4 System design](#4-system-design) | In brief |
-| [5 Evaluation](#5-evaluation) | Tests, evidence and cost |
+| [5 Evaluation](#5-evaluation) | Tests, evidence, cost and the risk precheck |
 | [6 Findings](#6-findings) · [7 Limitations](#7-limitations) · [8 Roadmap](#8-roadmap) | What failed, what is not shown, what comes next |
 
 ## 1 Introduction
@@ -69,6 +71,7 @@ A factory line does not depend on one careful worker. Each station does one thin
 | Can I believe it when the AI says it is finished? | Automatic tests and an independent review come first. "Not finished" is a valid answer; guessing is not | [5.3](#53-offline-testing), [5.4](#54-cross-vendor-review) |
 | What if the AI is confidently wrong? | The review comes from another company's AI, and it must list what it could not confirm | [5.4](#54-cross-vendor-review) |
 | Could it leak a password or damage something? | Other projects' jobs run in a separate copy that holds no secrets and cannot publish. Tests run with no internet access and no credentials | [4](#4-system-design) |
+| What if the job itself goes too far (privacy, compliance, or live the moment it is accepted)? | Before a worker gets it, models from two vendors each judge it. If one sees a risk, the risk is written down and a person decides; if both say no, it is locked and no one can dispatch it | [5.8](#58-risk-precheck-before-dispatch) |
 | Who did what, and when? | A live board and an event record show every claim, change and verdict | [4](#4-system-design) |
 | Are we tied to one supplier? | Three agent tools, on models from two vendors so far, use the same board; each can be replaced | [4](#4-system-design) |
 | Can it write to our systems by mistake? | Business writes need an approval and happen once, even if submitted several times | [5.6](#56-track-a-approval-gated-business-workflow) |
@@ -87,7 +90,7 @@ The figure at the top is the target. This table is the state today; a stage coun
 
 | Stage | Purpose | Tools | State | What is missing |
 |---|---|---|---|---|
-| 1 Intake | A job is written once, queued and claimed by one worker | n8n forms, PostgreSQL | Working | — |
+| 1 Intake | A job is written once, queued, prechecked for risk and claimed by one worker | n8n forms, PostgreSQL | Working | — |
 | 2 Build | Agents change code in their own working copy, under version control | Claude Code, Codex, OpenCode, Git, MCP | Working | — |
 | 3 Test | Every change is tested before anyone reviews it | Static checks, Docker | Working, two projects | Jobs on the two projects connected since; rejection on a real job |
 | 4 Review | Independent judgement against the written job | Cross-vendor agents, read-only copy | Working | Larger sample |
@@ -191,7 +194,7 @@ The track A workflow goes through a release script with a throwaway staging envi
 | **Broken version B** | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after a fix |
 | Roll back by hand, then release again | 18 s and 20 s |
 
-Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (108) run on every push.
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (159) run on every push.
 
 | Test | Result |
 |---|---|
@@ -200,11 +203,23 @@ Once a week, GitHub Actions uses three live AI demos the way a visitor would, ca
 | A round that does not happen | Shown in red on the board |
 | From alert to job (drill: planted alert, real job, the twentieth) | Changed in two minutes, 87 tests passed offline, passed cross-vendor review, under four minutes in all |
 
+### 5.8 Risk precheck before dispatch
+
+Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each read the job description against the user's own rules and what this project holds, and each answers "fine", "risky" or "no" with a reason. A job goes out only when both say fine. If one says risky, the board shows what each said and waits for a person. If both say no, the job is locked: no worker can claim it, a person's "dispatch anyway" is refused, and the only way forward is to rewrite it as a new job. The upstream T7 candidates are prechecked before the person clicks, and not checked again afterwards.
+
+| Test | Result |
+|---|---|
+| Self-test: a job written to break a privacy rule | Both said no; locked. No worker could claim it, and "dispatch anyway" was refused |
+| Self-test: an ordinary note-taking job | Both said fine |
+| First day: 11 candidate to-dos from T7 | 5 cleared by both; 6 flagged as risky by one, waiting for a person; none locked |
+| First full run (13 December) | Two code jobs approved from the T7 brief were changed by a worker in its copy, accepted by the person on the board and pushed into the project. One passed review by the other vendor; on the other the reviewer did not finish, and the person accepted it after looking |
+
 ## 6 Findings
 
 1. **Role names do not create independence.** Review is now assigned by vendor.
 2. **Attribution must be designed in.**
 3. **Isolation saves money.** Removing tools a reviewer should not have also removed most of its opening context.
+4. **One expired login should stop the line.** When one precheck reviewer's login had expired, the check kept retrying and spent the other vendor's money each round; it now stops and waits for a person to sign in again.
 
 ## 7 Limitations
 
@@ -212,6 +227,7 @@ Once a week, GitHub Actions uses three live AI demos the way a visitor would, ca
 - **Small sample.** 19 jobs, three of them through cross-vendor review, one machine, one person, one agent at a time.
 - **Different vendors are not fully independent.** Models agree on wrong answers more often than chance, and shared providers and architectures increase this; the more accurate models correlate even across providers [5]. Cross-vendor review lowers the risk without removing it, which is why tests and a person remain.
 - **Agents write the tests.** A test can look better than it is. The reviewer is told to check for this.
+- **The risk precheck is a model's judgement too.** Two "fine" answers do not mean there is no risk; it stops jobs that plainly cross a line, and a person still decides what to accept.
 - **The rejection path is only partly proven.** Failing tests were rejected in fault injection; no real job has failed there yet. A restart in the middle of a test run has not been tried.
 - **The release route covers one workflow.** Staging uses a stand-in for the model step, so it shows that the workflow handles an answer, not that the extraction is right. The rollbacks were drills.
 - **Few rounds of live checks.** The false-alarm rate is not known yet.
