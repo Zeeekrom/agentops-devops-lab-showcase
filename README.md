@@ -1,6 +1,6 @@
 # AgentOps & DevOps Engineering Lab
 
-[![English](https://img.shields.io/badge/English-1B5E20?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9e9e9e?style=flat-square)](README.zh-CN.md) [![5-Min Demo](https://img.shields.io/badge/5--Min%20Demo-0D47A1?style=flat-square)](DEMO.md)
+[![English](https://img.shields.io/badge/English-1B5E20?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9e9e9e?style=flat-square)](README.zh-CN.md)
 
 **From AI prototype to production: a DevOps pipeline for AI workflows and AI agents**
 
@@ -105,9 +105,7 @@ The figure at the top is the target. This table is the state today; a stage coun
 
 Existing open-source projects were surveyed before anything was built; the pipeline is assembled from them, and the rules between them are built in this project.
 
-![One change through the gates](images/gates.en.svg)
-
-In short: the agent that writes a change does not approve it; tests run with no internet access and no credentials; the reviewer sees a snapshot of the change without the writer's report, and must list what it could not confirm; a person merges and publishes. Tool choices, architecture, gate rules and the reviewer contract are not published here (see the end of this page).
+In short: the agent that writes a change does not approve it, and a person merges and publishes. Tool choices, architecture, gate rules and the reviewer contract are not published here (see the end of this page).
 
 ## 5 Evaluation
 
@@ -193,7 +191,7 @@ The track A workflow goes through a release script with a throwaway staging envi
 | **Broken version B** | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after a fix |
 | Roll back by hand, then release again | 18 s and 20 s |
 
-Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. A standalone 5-minute walkthrough is in [DEMO.md](DEMO.md) ([中文演示实录](DEMO.zh-CN.md)). The unit tests of this lab (108) run on every push.
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (108) run on every push.
 
 | Test | Result |
 |---|---|
@@ -231,7 +229,7 @@ Once a week, GitHub Actions uses three live AI demos the way a visitor would, ca
 | 2 AgentOps and observability | Traces, board, cross-vendor review, isolation, cost per call | Mostly done; the false-alarm rate and a larger sample remain |
 | 3 DevOps and CI/CD | Automatic tests before review; scripted release | In progress; release and rollback work for one workflow |
 | 4 Cloud and scale | Local against cloud; a load of many agents | Not started |
-| 5 Demonstration | Short demo for engineers and for management | **Done for Track A / Patrol:** self-contained 5-minute walkthrough published ([DEMO.md](DEMO.md)) |
+| 5 Demonstration | Short demo for engineers and for management | **Done for Track A / Patrol** |
 
 The queryable shared context graph (v1) is implemented and A/B tested alongside phase 2; phase 2 of the graph remains planned.
 

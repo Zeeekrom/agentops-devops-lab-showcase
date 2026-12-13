@@ -1,6 +1,6 @@
 # AgentOps & DevOps Engineering Lab
 
-[![English](https://img.shields.io/badge/English-9e9e9e?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-1B5E20?style=flat-square)](README.zh-CN.md) [![5 分钟演示](https://img.shields.io/badge/5%E5%88%86%E9%92%9F%E6%BC%94%E7%A4%BA-0D47A1?style=flat-square)](DEMO.zh-CN.md)
+[![English](https://img.shields.io/badge/English-9e9e9e?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-1B5E20?style=flat-square)](README.zh-CN.md)
 
 **从 AI 原型到生产运行：给 AI 业务流程和 AI 智能体用的 DevOps 流水线**
 
@@ -105,9 +105,7 @@ AI 智能体开起来容易，在生产里跑好很难。90% 的软件从业者�
 
 动手前先调研了现成的开源项目，流水线用它们拼成，它们之间的规则是本项目自己做的。
 
-![一个改动怎么过关](images/gates.zh.svg)
-
-简单说：写改动的智能体不批准自己的改动；测试不联网、不带密钥；审查员只看到改动的副本，看不到写的人的汇报，而且必须列出它没法确认的；合并和发布由人来做。选型、架构、关卡规则和审查员要交什么，不在这里公开（见本页末尾）。
+简单说：写改动的智能体不批准自己的改动，合并和发布由人来做。选型、架构、关卡规则和审查员要交什么，不在这里公开（见本页末尾）。
 
 ## 5 评测
 
@@ -193,7 +191,7 @@ A 线的流程走一个发布脚本：先在一次性的暂存环境里跑，发
 | **坏版本乙** | 暂存全过，发布后冒烟没过，自动退回：第一次 254 秒，修好后 55 秒 |
 | 手动退回，再重新发布 | 18 秒和 20 秒 |
 
-每周一次，GitHub Actions 像访客那样真的去用三个线上 AI 演示，每个模型都调一遍，发一份汇总。脱离本机环境的 5 分钟演示实录见 [DEMO.zh-CN.md](DEMO.zh-CN.md)（[English Walkthrough](DEMO.md)）。本项目自己的单元测试（108 条）每次推送都跑。
+每周一次，GitHub Actions 像访客那样真的去用三个线上 AI 演示，每个模型都调一遍，发一份汇总。本项目自己的单元测试（108 条）每次推送都跑。
 
 | 测试 | 结果 |
 |---|---|
@@ -231,7 +229,7 @@ A 线的流程走一个发布脚本：先在一次性的暂存环境里跑，发
 | 2 AgentOps 和观测 | 追踪、看板、不同厂商互审、隔离、每次调用的成本 | 大部分做完；还差误报率和更大的样本 |
 | 3 DevOps 和 CI/CD | 先自动测试再审；发布写成脚本 | 在做；一条流程的发布和回滚能用 |
 | 4 云上和扩展 | 本地对比云上；多智能体负载 | 还没开始 |
-| 5 演示 | 给技术人员和管理层各一个短演示 | **A 线与巡检演示已完成**：脱离本机环境的 5 分钟演示实录已发布（[DEMO.zh-CN.md](DEMO.zh-CN.md)） |
+| 5 演示 | 给技术人员和管理层各一个短演示 | **A 线与巡检演示已完成** |
 
 智能体能查的共享上下文图谱第一版已上线并完成对比实测；图谱二期仍在后续计划中。
 
