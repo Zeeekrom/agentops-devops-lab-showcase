@@ -4,6 +4,11 @@
 
 **From AI prototype to production: a DevOps pipeline for AI workflows and AI agents**
 
+> [!IMPORTANT]
+> **Invite-only reading room: the full write-up of this project.** Design notes, diagrams, data and selected code that this page leaves out. First time here? Request access first: sign-in codes go only to approved emails.
+>
+> [![Request access](https://img.shields.io/badge/Request%20access-f0b44c?style=for-the-badge)](https://invite.evanh.dev/request/) [![Already approved? Sign in →](https://img.shields.io/badge/Already%20approved%3F%20Sign%20in%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/t5/)
+
 ## Abstract
 
 AI agents are easy to start and hard to run in production. AI tools are used by 90% of software professionals, yet 30% trust the code they produce little or not at all [1]; 42% of committed code is AI-generated or assisted, and only 48% of developers always verify it before committing [2]. Gartner forecasts that over 40% of agentic AI projects will be cancelled by the end of 2027 [3]. Organisations often have the governance and the business knowledge. What is missing is the engineering in between: a pipeline that builds, tests, reviews, releases, schedules, monitors and recovers what the agents do.
@@ -19,8 +24,6 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 <a href="images/poster.en.jpg"><img src="images/poster.en.jpg" width="300" alt="One-page poster of the study"></a>
 
 **One-page poster** · [中文](images/poster.zh.jpg)
-
-> **Reading room (invite only):** fuller design notes, diagrams, data and selected code excerpts. [Sign in with your email →](https://invite.evanh.dev/t5/) · [No invite yet? Request access](https://invite.evanh.dev/request/)
 
 ![Target pipeline in nine stages, with the state of each](images/pipeline.en.svg)
 

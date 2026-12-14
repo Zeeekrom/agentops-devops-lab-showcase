@@ -4,6 +4,11 @@
 
 **从 AI 原型到生产运行：给 AI 业务流程和 AI 智能体用的 DevOps 流水线**
 
+> [!IMPORTANT]
+> **受邀资料室：这个项目的完整介绍。** 有本页没放的设计说明、结构图、数据和关键代码。第一次来请先申请，获批的邮箱才收得到登录验证码。
+>
+> [![申请查看](https://img.shields.io/badge/%E7%94%B3%E8%AF%B7%E6%9F%A5%E7%9C%8B-f0b44c?style=for-the-badge)](https://invite.evanh.dev/zh/request/) [![已获批准？登录 →](https://img.shields.io/badge/%E5%B7%B2%E8%8E%B7%E6%89%B9%E5%87%86%EF%BC%9F%E7%99%BB%E5%BD%95%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/zh/t5/)
+
 ## 摘要
 
 AI 智能体开起来容易，在生产里跑好很难。90% 的软件从业者在用 AI 工具，但 30% 的人几乎不信或完全不信它写的代码 [1]；提交的代码里有 42% 由 AI 生成或协助，只有 48% 的开发者每次提交前都验证 [2]。Gartner 预测到 2027 年底，超过 40% 的智能体项目会被取消 [3]。不少组织有治理规矩，也懂业务，缺的是中间那段工程：一条能构建、测试、审查、发布、定时、监控、出错能恢复的流水线。
@@ -19,8 +24,6 @@ AI 智能体开起来容易，在生产里跑好很难。90% 的软件从业者�
 <a href="images/poster.zh.jpg"><img src="images/poster.zh.jpg" width="300" alt="一页海报"></a>
 
 **一页海报** · [English](images/poster.en.jpg)
-
-> **受邀资料室：** 更完整的设计说明、结构图、数据和部分关键代码。[输入邮箱进入 →](https://invite.evanh.dev/zh/t5/) · [还没有邀请？申请查看](https://invite.evanh.dev/zh/request/)
 
 ![目标流水线九段，以及每一段做到哪](images/pipeline.zh.svg)
 
