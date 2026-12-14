@@ -20,6 +20,8 @@ AI 智能体开起来容易，在生产里跑好很难。90% 的软件从业者�
 
 **一页海报** · [English](images/poster.en.jpg)
 
+> **受邀资料室：** 更完整的设计说明、结构图、数据和部分关键代码。[输入邮箱进入 →](https://invite.evanh.dev/zh/t5/) · [还没有邀请？申请查看](https://invite.evanh.dev/zh/request/)
+
 ![目标流水线九段，以及每一段做到哪](images/pipeline.zh.svg)
 
 | 目录 | |

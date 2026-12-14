@@ -20,6 +20,8 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **One-page poster** · [中文](images/poster.zh.jpg)
 
+> **Reading room (invite only):** fuller design notes, diagrams, data and selected code excerpts. [Sign in with your email →](https://invite.evanh.dev/t5/) · [No invite yet? Request access](https://invite.evanh.dev/request/)
+
 ![Target pipeline in nine stages, with the state of each](images/pipeline.en.svg)
 
 | Contents | |
