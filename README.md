@@ -230,6 +230,7 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 | Self-test: an ordinary note-taking job | Both said fine |
 | First day: 11 candidate to-dos from T7 | 5 cleared by both; 6 flagged as risky by one, waiting for a person; none locked |
 | First full run (13 December) | Two code jobs approved from the T7 brief were changed by a worker in its copy, accepted by the person on the board and pushed into the project. One passed review by the other vendor; on the other the reviewer did not finish, and the person accepted it after looking |
+| A failure (19 December) | One vendor's model could not start on the workstation, and all 30 candidates were marked risky. Checked again after the fix: 19 cleared by both, 11 flagged as risky by at least one |
 
 ### 5.9 Session board: which session is waiting
 
@@ -248,6 +249,7 @@ Added on 19 December 2026. The task board covers jobs that are handed out. Work 
 3. **Isolation saves money.** Removing tools a reviewer should not have also removed most of its opening context.
 4. **One expired login should stop the line.** When one precheck reviewer's login had expired, the check kept retrying and spent the other vendor's money each round; it now stops and waits for a person to sign in again.
 5. **"Read" is not "done".** A sidebar dot that clears once a session has been opened hides work that is still open. What is left has to be judged from what was asked and what was answered.
+6. **A broken check is not a verdict.** When one model could not start, the precheck marked every job risky. That looked cautious, but one of the two reviews had never happened. It now stops and puts the reason on the board.
 
 ## 7 Limitations
 
