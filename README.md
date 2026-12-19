@@ -29,6 +29,8 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)).
 
+**On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done ([5.9](#59-session-board-which-session-is-waiting)).
+
 **Keywords:** AgentOps, DevOps, CI/CD, multi-agent systems, workflow orchestration, sandboxed testing, independent review, observability, MCP
 
 <a href="images/poster.en.jpg"><img src="images/poster.en.jpg" width="300" alt="One-page poster of the study"></a>
@@ -111,7 +113,7 @@ The figure at the top is the target. This table is the state today; a stage coun
 | 4 Review | Independent judgement against the written job | Cross-vendor agents, read-only copy | Working | Larger sample |
 | 5 Release | Rebuild and publish from versioned configuration | Docker Compose, release script, GitHub Actions | Part: staging, regression and release for one workflow | The same route for the other flows; automatic release |
 | 6 Run | Start by hand, by form, by event or on a schedule | n8n triggers, dispatcher, GitHub Actions | Part: a weekly live check runs unattended | The business workflow on a timer in its live environment |
-| 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana, GitHub Issues, Context Graph | Working in part: traces, board, alerts and v1 context graph | More patrol rounds to measure false alarms |
+| 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana, GitHub Issues, Context Graph | Working in part: traces, board, alerts, v1 context graph and a session board | More patrol rounds to measure false alarms |
 | 8 Recover | Time-outs, retries, hand-back, rollback | Dispatcher, hand-back form, release script | Part: version rollback drilled on one workflow | The other flows; recovery from a real failed release |
 | 9 Scale | Many agents; local against cloud | AWS, Azure (candidates) | Planned | All of it |
 
@@ -229,12 +231,23 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 | First day: 11 candidate to-dos from T7 | 5 cleared by both; 6 flagged as risky by one, waiting for a person; none locked |
 | First full run (13 December) | Two code jobs approved from the T7 brief were changed by a worker in its copy, accepted by the person on the board and pushed into the project. One passed review by the other vendor; on the other the reviewer did not finish, and the person accepted it after looking |
 
+### 5.9 Session board: which session is waiting
+
+Added on 19 December 2026. The task board covers jobs that are handed out. Work also happens in direct conversations with a coding agent, and more than twenty of those can be active within three days. A local page now shows one row per project and one tile per thing: waiting for the person, stopped unfinished, in progress, or running in the background. A small model suggests what is left in each session. Every item must quote the conversation, and a program checks the quote before the item is shown. The page only reads, opens on the workstation only, and never gives a confidential project's sessions to the model.
+
+| Test on real sessions, one day | Result |
+|---|---|
+| The list of what is left, before and after the person speaks again | The same in 25 of 25 stopped sessions (24 before one fix) |
+| Six ways of answering one session, from "carry on" to "drop that one" | 6 of 6 sorted correctly |
+| A question passed on by another session opens the session that needs the answer | Wrong twice in real use that day; after the fix, 4 of 4 replays correct |
+
 ## 6 Findings
 
 1. **Role names do not create independence.** Review is now assigned by vendor.
 2. **Attribution must be designed in.**
 3. **Isolation saves money.** Removing tools a reviewer should not have also removed most of its opening context.
 4. **One expired login should stop the line.** When one precheck reviewer's login had expired, the check kept retrying and spent the other vendor's money each round; it now stops and waits for a person to sign in again.
+5. **"Read" is not "done".** A sidebar dot that clears once a session has been opened hides work that is still open. What is left has to be judged from what was asked and what was answered.
 
 ## 7 Limitations
 
@@ -243,6 +256,7 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 - **Different vendors are not fully independent.** Models agree on wrong answers more often than chance, and shared providers and architectures increase this; the more accurate models correlate even across providers [5]. Cross-vendor review lowers the risk without removing it, which is why tests and a person remain.
 - **Agents write the tests.** A test can look better than it is. The reviewer is told to check for this.
 - **The risk precheck is a model's judgement too.** Two "fine" answers do not mean there is no risk; it stops jobs that plainly cross a line, and a person still decides what to accept.
+- **The session board can be wrong.** A small model judges what is left, so it can miss a thing or list one too many, and it repeats a session's own mistake. One person, one day; it sees one tool on one computer.
 - **The rejection path is only partly proven.** Failing tests were rejected in fault injection; no real job has failed there yet. A restart in the middle of a test run has not been tried.
 - **The release route covers one workflow.** Staging uses a stand-in for the model step, so it shows that the workflow handles an answer, not that the extraction is right. The rollbacks were drills.
 - **Few rounds of live checks.** The false-alarm rate is not known yet.
