@@ -2,7 +2,17 @@
 
 [![English](https://img.shields.io/badge/English-1B5E20?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9e9e9e?style=flat-square)](README.zh-CN.md)
 
-**From AI prototype to production: a DevOps pipeline for AI workflows and AI agents**
+**From AI prototype to production: a DevOps pipeline for AI workflows and AI agents**. **Prototype**: four of nine pipeline stages work, and nothing here is a production deployment.
+
+| | |
+|---|---|
+| **Problem** | AI agents are easy to start and hard to run every day: it is often unclear who took which job, who checked it, or how to undo it. An agent that checks its own work is also a weak check, because code, tests and report from one model share the same blind spots. |
+| **What I built** | A pipeline assembled from existing open-source tools (n8n, Langfuse, PostgreSQL, Grafana, Docker, MCP) in which coding agents from different vendors take jobs from one board, are tested offline, and are reviewed by another vendor's agent. The rules between the tools are built in this project. A second track applies the same approval and rollback discipline to one AI business workflow on synthetic data. |
+| **Key choice** | The agent that writes a change never approves it: review comes from another vendor's agent, and a person merges and publishes. Tests run in a container with no network and no credentials. I chose this over one model writing and checking its own work, because one model's blind spots are shared. |
+| **Results** | Over 28–29 Nov 2026, 19 real jobs were posted and 18 finished. Twenty simultaneous claims on one job gave one winner. In a release drill, a deliberately broken version was rolled back automatically in 55 seconds (254 seconds before one fix). |
+| **My part, AI's part** | AI coding agents (mostly Claude Code) wrote the code; on the board, Claude Code, Codex and OpenCode also take jobs as workers. I set the rules and decide how each result is checked: a worker's change passes offline tests and another vendor's review, then I accept or reject it on the board. |
+| **What went wrong, and limits** | When one precheck reviewer's login expired, the check kept retrying and spent the other vendor's money each round; it now stops and waits for me. Limits: 19 jobs, one machine, one person, and only three jobs went through cross-vendor review; four of nine stages work only in part and one has not started. Review by another vendor lowers the risk without removing it. |
+| **Tools** | n8n · Langfuse · Docker · MCP · Claude Code |
 
 > [!IMPORTANT]
 > **Invite-only reading room: the full write-up of this project.** Design notes, diagrams, data and selected code that this page leaves out. First time here? Request access first: sign-in codes go only to approved emails.
