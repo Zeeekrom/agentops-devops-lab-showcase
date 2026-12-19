@@ -243,7 +243,7 @@ Added on 19 December 2026. The task board covers jobs that are handed out. Work 
 | A question passed on by another session opens the session that needs the answer | Wrong twice in real use that day; after the fix, 4 of 4 replays correct |
 | Closing every session at once, first real run | All 9 closed in about 21 minutes, and one stopped to ask the person a question. Before that, the first two messages were not delivered, which cost 7 minutes |
 
-The day starts and ends on this page. In the morning it lists what was left last night and whom to answer first. In the evening one click sends the same request to every session. A program, not a model, decides whether a session is closed, by reading a fixed last line. A session the person chats with again afterwards no longer counts as closed.
+The day starts and ends on this page. In the morning it lists what was left last night. In the evening one click sends the same request to every session. A program, not a model, decides whether a session is closed, by reading a fixed last line. A session the person chats with again afterwards no longer counts as closed.
 
 ## 6 Findings
 
