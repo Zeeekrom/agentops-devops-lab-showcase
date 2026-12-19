@@ -29,7 +29,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)).
 
-**On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done ([5.9](#59-session-board-which-session-is-waiting)).
+**On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done, and one click in the evening asks every session to wrap up ([5.9](#59-session-board-which-session-is-waiting)).
 
 **Keywords:** AgentOps, DevOps, CI/CD, multi-agent systems, workflow orchestration, sandboxed testing, independent review, observability, MCP
 
@@ -234,13 +234,16 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 
 ### 5.9 Session board: which session is waiting
 
-Added on 19 December 2026. The task board covers jobs that are handed out. Work also happens in direct conversations with a coding agent, and more than twenty of those can be active within three days. A local page now shows one row per project and one tile per thing: waiting for the person, stopped unfinished, in progress, or running in the background. A small model suggests what is left in each session. Every item must quote the conversation, and a program checks the quote before the item is shown. The page only reads, opens on the workstation only, and never gives a confidential project's sessions to the model.
+Added on 19 December 2026. The task board covers jobs that are handed out. Work also happens in direct conversations with a coding agent, and more than twenty of those can be active within three days. A local page now shows one row per project and one tile per thing: waiting for the person, stopped unfinished, in progress, or running in the background. A small model suggests what is left in each session. Every item must quote the conversation, and a program checks the quote before the item is shown. The page only reads the conversations, opens on the workstation only, and never gives a confidential project's sessions to the model.
 
 | Test on real sessions, one day | Result |
 |---|---|
 | The list of what is left, before and after the person speaks again | The same in 25 of 25 stopped sessions (24 before one fix) |
 | Six ways of answering one session, from "carry on" to "drop that one" | 6 of 6 sorted correctly |
 | A question passed on by another session opens the session that needs the answer | Wrong twice in real use that day; after the fix, 4 of 4 replays correct |
+| Closing every session at once, first real run | All 9 closed in about 21 minutes, and one stopped to ask the person a question. Before that, the first two messages were not delivered, which cost 7 minutes |
+
+The day starts and ends on this page. In the morning it lists what was left last night and whom to answer first. In the evening one click sends the same request to every session. A program, not a model, decides whether a session is closed, by reading a fixed last line. A session the person chats with again afterwards no longer counts as closed.
 
 ## 6 Findings
 
@@ -250,6 +253,7 @@ Added on 19 December 2026. The task board covers jobs that are handed out. Work 
 4. **One expired login should stop the line.** When one precheck reviewer's login had expired, the check kept retrying and spent the other vendor's money each round; it now stops and waits for a person to sign in again.
 5. **"Read" is not "done".** A sidebar dot that clears once a session has been opened hides work that is still open. What is left has to be judged from what was asked and what was answered.
 6. **A broken check is not a verdict.** When one model could not start, the precheck marked every job risky. That looked cautious, but one of the two reviews had never happened. It now stops and puts the reason on the board.
+7. **Sent is not delivered.** In the first attempt to close every session, a permission rule held the first two messages and dropped them after five minutes, while the sender only saw "not confirmed". A message now counts only when it appears in the receiving session's own record. If the permission modes differ, the process stops and asks the person to change one; it does not work around the rule.
 
 ## 7 Limitations
 
