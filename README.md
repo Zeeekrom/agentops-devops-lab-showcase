@@ -27,7 +27,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **The project is in progress.** Of nine pipeline stages, four work today, four work in part and one has not started ([section 3](#3-the-pipeline-target-and-current-state)). On track B, 19 real jobs ran over 28–29 November 2026; each change of the last three passed through a locked claim, static checks, an offline test container and a review by an agent from another vendor, with an independent verdict in two to four minutes. On track A, a synthetic intake workflow blocks unapproved writes and turns three simultaneous submissions into one; its release route, with staging, regression and automatic rollback, has been drilled. A weekly check of three live AI demos runs on a schedule and reports what failed and why.
 
-**Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)).
+**Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)). Since 20 December, approvals and stuck jobs are one row each with buttons on the right: a stuck job shows its reason and can be handed back, dropped, or moved to a conversation.
 
 **On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done, and one click in the evening asks every session to wrap up. Since 20 December the same page also covers Codex and Antigravity ([5.9](#59-session-board-which-session-is-waiting)).
 
@@ -114,7 +114,7 @@ The figure at the top is the target. This table is the state today; a stage coun
 | 5 Release | Rebuild and publish from versioned configuration | Docker Compose, release script, GitHub Actions | Part: staging, regression and release for one workflow | The same route for the other flows; automatic release |
 | 6 Run | Start by hand, by form, by event or on a schedule | n8n triggers, dispatcher, GitHub Actions | Part: a weekly live check runs unattended | The business workflow on a timer in its live environment |
 | 7 Observe | Know what is running, what failed and what it cost | Langfuse, Grafana, GitHub Issues, Context Graph | Working in part: traces, board, alerts, v1 context graph and a session board | More patrol rounds to measure false alarms |
-| 8 Recover | Time-outs, retries, hand-back, rollback | Dispatcher, hand-back form, release script | Part: version rollback drilled on one workflow | The other flows; recovery from a real failed release |
+| 8 Recover | Time-outs, retries, hand-back, rollback | Dispatcher, stuck-jobs list, release script | Part: version rollback drilled on one workflow | The other flows; recovery from a real failed release |
 | 9 Scale | Many agents; local against cloud | AWS, Azure (candidates) | Planned | All of it |
 
 **Track A, business AI workflows.** A synthetic message arrives; a workflow agent extracts the fields; fixed rules check them; a person approves; the result is written once to a simulated business system.
@@ -211,7 +211,7 @@ The track A workflow goes through a release script with a throwaway staging envi
 | **Broken version B** | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after a fix |
 | Roll back by hand, then release again | 18 s and 20 s |
 
-Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The unit tests of this lab (159) run on every push.
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The automated tests of this lab (258) run on every push.
 
 | Test | Result |
 |---|---|
@@ -231,6 +231,7 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 | First day: 11 candidate to-dos from T7 | 5 cleared by both; 6 flagged as risky by one, waiting for a person; none locked |
 | First full run (13 December) | Two code jobs approved from the T7 brief were changed by a worker in its copy, accepted by the person on the board and pushed into the project. One passed review by the other vendor; on the other the reviewer did not finish, and the person accepted it after looking |
 | A failure (19 December) | One vendor's model could not start on the workstation, and all 30 candidates were marked risky. Checked again after the fix: 19 cleared by both, 11 flagged as risky by at least one |
+| Two more approvals (20 December) | Each became a job about four and a half minutes after the click. One passed review and waits to be accepted; one failed review twice and moved to a conversation |
 
 ### 5.9 Session board: which session is waiting
 
@@ -258,6 +259,7 @@ Since 20 December 2026, Claude Code, Codex and Antigravity each have a tab on th
 6. **A broken check is not a verdict.** When one model could not start, the precheck marked every job risky. That looked cautious, but one of the two reviews had never happened. It now stops and puts the reason on the board.
 7. **Sent is not delivered.** In the first attempt to close every session, a permission rule held the first two messages and dropped them after five minutes, while the sender only saw "not confirmed". A message now counts only when it appears in the receiving session's own record. If the permission modes differ, the process stops and asks the person to change one; it does not work around the rule.
 8. **A long session is expensive to wake.** After an hour idle its cache has expired, and the next message stores the whole history again. In one measured evening, over 40% of the cost of closing the day went there. The next evening, 4 of the first 7 sessions closed had nothing new to push. The proposed next step is not to wake those.
+9. **The next reviewer needs the last review.** One job failed review and was sent back with "fix as the reviewer said". The second reviewer could not see the first one's words and could only write "cannot confirm". The original words now go along.
 
 ## 7 Limitations
 
