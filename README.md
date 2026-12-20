@@ -29,7 +29,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)).
 
-**On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done, and one click in the evening asks every session to wrap up ([5.9](#59-session-board-which-session-is-waiting)).
+**On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done, and one click in the evening asks every session to wrap up. Since 20 December the same page also covers Codex and Antigravity ([5.9](#59-session-board-which-session-is-waiting)).
 
 **Keywords:** AgentOps, DevOps, CI/CD, multi-agent systems, workflow orchestration, sandboxed testing, independent review, observability, MCP
 
@@ -236,14 +236,17 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 
 Added on 19 December 2026. The task board covers jobs that are handed out. Work also happens in direct conversations with a coding agent, and more than twenty of those can be active within three days. A local page now shows one row per project and one tile per thing: waiting for the person, stopped unfinished, in progress, or running in the background. A small model suggests what is left in each session. Every item must quote the conversation, and a program checks the quote before the item is shown. The page only reads the conversations, opens on the workstation only, and never gives a confidential project's sessions to the model.
 
-| Test on real sessions, one day | Result |
+| Test on real sessions, two days | Result |
 |---|---|
 | The list of what is left, before and after the person speaks again | The same in 25 of 25 stopped sessions (24 before one fix) |
 | Six ways of answering one session, from "carry on" to "drop that one" | 6 of 6 sorted correctly |
-| A question passed on by another session opens the session that needs the answer | Wrong twice in real use that day; after the fix, 4 of 4 replays correct |
+| A question passed on by another session opens the session that needs the answer | Wrong twice on the first day; after the fix, 4 of 4 replays correct. Wrong once more on the second day, when two projects had sessions with the same name; fixed, and the original wording replayed correctly |
 | Closing every session at once, first real run | All 9 closed in about 21 minutes, and one stopped to ask the person a question. Before that, the first two messages were not delivered, which cost 7 minutes |
+| What closing the day costs (estimate) | About 1.7% of a week's plan allowance for 10 sessions; over 40% of that went on waking sessions idle for more than an hour |
 
 The day starts and ends on this page. In the morning it lists what was left last night. In the evening one click sends the same request to every session. A program, not a model, decides whether a session is closed, by reading a fixed last line. A session the person chats with again afterwards no longer counts as closed.
+
+Since 20 December 2026, Claude Code, Codex and Antigravity each have a tab on this page and are read separately; content from the last two is never given to a model. Projects keep a fixed place, and a project's name opens the conversation it is currently using. Every problem the person reported became a test that the readers for all three tools must pass.
 
 ## 6 Findings
 
@@ -254,6 +257,7 @@ The day starts and ends on this page. In the morning it lists what was left last
 5. **"Read" is not "done".** A sidebar dot that clears once a session has been opened hides work that is still open. What is left has to be judged from what was asked and what was answered.
 6. **A broken check is not a verdict.** When one model could not start, the precheck marked every job risky. That looked cautious, but one of the two reviews had never happened. It now stops and puts the reason on the board.
 7. **Sent is not delivered.** In the first attempt to close every session, a permission rule held the first two messages and dropped them after five minutes, while the sender only saw "not confirmed". A message now counts only when it appears in the receiving session's own record. If the permission modes differ, the process stops and asks the person to change one; it does not work around the rule.
+8. **A long session is expensive to wake.** After an hour idle its cache has expired, and the next message stores the whole history again. In one measured evening, over 40% of the cost of closing the day went there. The next evening, 4 of the first 7 sessions closed had nothing new to push. The proposed next step is not to wake those.
 
 ## 7 Limitations
 
@@ -262,7 +266,7 @@ The day starts and ends on this page. In the morning it lists what was left last
 - **Different vendors are not fully independent.** Models agree on wrong answers more often than chance, and shared providers and architectures increase this; the more accurate models correlate even across providers [5]. Cross-vendor review lowers the risk without removing it, which is why tests and a person remain.
 - **Agents write the tests.** A test can look better than it is. The reviewer is told to check for this.
 - **The risk precheck is a model's judgement too.** Two "fine" answers do not mean there is no risk; it stops jobs that plainly cross a line, and a person still decides what to accept.
-- **The session board can be wrong.** A small model judges what is left, so it can miss a thing or list one too many, and it repeats a session's own mistake. One person, one day; it sees one tool on one computer.
+- **The session board can be wrong.** A small model judges what is left, so it can miss a thing or list one too many, and it repeats a session's own mistake. One person, two days; it sees one computer only, and Antigravity has not yet been watched while running.
 - **The rejection path is only partly proven.** Failing tests were rejected in fault injection; no real job has failed there yet. A restart in the middle of a test run has not been tried.
 - **The release route covers one workflow.** Staging uses a stand-in for the model step, so it shows that the workflow handles an answer, not that the extraction is right. The rollbacks were drills.
 - **Few rounds of live checks.** The false-alarm rate is not known yet.
