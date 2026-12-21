@@ -24,7 +24,7 @@ AI agents are easy to start and hard to run in production. AI tools are used by 
 
 **The project is in progress.** Of nine pipeline stages, four work today, four work in part and one has not started ([section 3](#3-the-pipeline-target-and-current-state)). On track B, 19 real jobs ran over 28–29 November 2026; each change of the last three passed through a locked claim, static checks, an offline test container and a review by an agent from another vendor, with an independent verdict in two to four minutes. On track A, a synthetic intake workflow blocks unapproved writes and turns three simultaneous submissions into one; its release route, with staging, regression and automatic rollback, has been drilled. A weekly check of three live AI demos runs on a schedule and reports what failed and why.
 
-**Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)). Since 20 December, approvals and stuck jobs are one row each with buttons on the right: a stuck job shows its reason and can be handed back, dropped, or moved to a conversation.
+**Since 13 December 2026**, models from two vendors each run a risk precheck before a job reaches a worker; a job both reject is locked, and no one can dispatch it. Workers can take jobs for twenty-odd projects, each in its own working copy that cannot push. The candidate to-dos that the upstream [T7](https://github.com/Zeeekrom/personal-memory-radar-showcase/blob/main/README.md) lists each day are approved one by one on the board, and each one says beforehand whether it can be handed over and why ([5.8](#58-risk-precheck-before-dispatch)). Since 20 December, approvals and stuck jobs are one row each with buttons on the right: a stuck job shows its reason and can be handed back, dropped, or moved to a conversation. Since 21 December they are one list, grouped by kind and numbered the same way as the daily brief, so "item 3" means the same thing in both places; approved file work goes to the workers by default, and on a day with more than five jobs, projects in the direction I set go first.
 
 **On 19 December 2026** a session board was added. It shows on one page which AI coding session is waiting for a person and which one stopped before its work was done, and one click in the evening asks every session to wrap up. Since 20 December the same page also covers Codex and Antigravity ([5.9](#59-session-board-which-session-is-waiting)).
 
@@ -208,7 +208,7 @@ The track A workflow goes through a release script with a throwaway staging envi
 | **Broken version B** | Passed staging, failed the smoke test, rolled back automatically: 254 s the first time, 55 s after a fix |
 | Roll back by hand, then release again | 18 s and 20 s |
 
-Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The automated tests of this lab (258) run on every push.
+Once a week, GitHub Actions uses three live AI demos the way a visitor would, calls every model, and sends one summary. The automated tests of this lab (274) run on every push.
 
 | Test | Result |
 |---|---|
@@ -228,7 +228,7 @@ Added on 13 December 2026. Before a job goes to a worker, Claude and Codex each 
 | First day: 11 candidate to-dos from T7 | 5 cleared by both; 6 flagged as risky by one, waiting for a person; none locked |
 | First full run (13 December) | Two code jobs approved from the T7 brief were changed by a worker in its copy, accepted by the person on the board and pushed into the project. One passed review by the other vendor; on the other the reviewer did not finish, and the person accepted it after looking |
 | A failure (19 December) | One vendor's model could not start on the workstation, and all 30 candidates were marked risky. Checked again after the fix: 19 cleared by both, 11 flagged as risky by at least one |
-| Two more approvals (20 December) | Each became a job about four and a half minutes after the click. One passed review and waits to be accepted; one failed review twice and moved to a conversation |
+| Two more approvals (20 December) | Each became a job about four and a half minutes after the click. One passed review and was accepted on 21 December; one failed review twice and moved to a conversation |
 
 ### 5.9 Session board: which session is waiting
 
