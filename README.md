@@ -240,7 +240,7 @@ Added on 19 December 2026. The task board covers jobs that are handed out. Work 
 | Six ways of answering one session, from "carry on" to "drop that one" | 6 of 6 sorted correctly |
 | A question passed on by another session opens the session that needs the answer | Wrong twice on the first day; after the fix, 4 of 4 replays correct. Wrong once more on the second day, when two projects had sessions with the same name; fixed, and the original wording replayed correctly |
 | Closing every session at once, first real run | All 9 closed in about 21 minutes, and one stopped to ask the person a question. Before that, the first two messages were not delivered, which cost 7 minutes |
-| What closing the day costs (estimate) | About 1.7% of a week's plan allowance for 10 sessions; over 40% of that went on waking sessions idle for more than an hour |
+| What closing the day costs (estimate) | About 1.7% of a week's plan allowance for 10 sessions; over 40% of that went on waking sessions idle for more than an hour. Since 21 December the close-out view shows this estimate for each batch |
 
 The day starts and ends on this page. In the morning it lists what was left last night. In the evening one click sends the same request to every session. A program, not a model, decides whether a session is closed, by reading a fixed last line. A session the person chats with again afterwards no longer counts as closed.
 
