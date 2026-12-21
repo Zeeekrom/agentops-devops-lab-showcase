@@ -246,6 +246,8 @@ The day starts and ends on this page. In the morning it lists what was left last
 
 Since 20 December 2026, Claude Code, Codex and Antigravity each have a tab on this page and are read separately; content from the last two is never given to a model. Projects keep a fixed place, and a project's name opens the conversation it is currently using. Every problem the person reported became a test that the readers for all three tools must pass.
 
+On 21 December a card was added that records a daily reading log for another project. The data, the queue order and the daily limit stay in that project's own script; the board only reads it and calls it, and keeps no copy. When the limit refuses a tick, the board shows the script's words as they are. That way the two cannot drift apart.
+
 ## 6 Findings
 
 1. **Role names do not create independence.** Review is now assigned by vendor.
