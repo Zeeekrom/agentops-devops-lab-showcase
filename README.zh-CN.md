@@ -14,10 +14,7 @@
 | **出过的问题和局限** | 有一个预检审查员的登录过期后，检查一直重试，每一轮都花另一家厂商的钱；现在改成停下来等我处理。局限：19 件活、一台电脑、一个人，只有三件走完另一家厂商的审查；九段里四段只做了一部分，一段还没开始。另一家厂商的审查能降低风险，不能消除。 |
 | **用了什么** | n8n · Langfuse · Docker · MCP · Claude Code |
 
-> [!IMPORTANT]
-> **受邀资料室：这个项目的完整介绍。** 有本页没放的设计说明、结构图、数据和关键代码。第一次来请先申请，获批的邮箱才收得到登录验证码。
->
-> [![申请查看](https://img.shields.io/badge/%E7%94%B3%E8%AF%B7%E6%9F%A5%E7%9C%8B-f0b44c?style=for-the-badge)](https://invite.evanh.dev/zh/request/) [![已获批准？登录 →](https://img.shields.io/badge/%E5%B7%B2%E8%8E%B7%E6%89%B9%E5%87%86%EF%BC%9F%E7%99%BB%E5%BD%95%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/zh/t5/)
+> 这个项目更完整的介绍（设计说明、结构图、数据和关键代码）随求职材料附上，也可以[找我要](https://invite.evanh.dev/zh/request/)。
 
 ## 摘要
 
