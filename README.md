@@ -14,7 +14,10 @@
 | **What went wrong, and limits** | When one precheck reviewer's login expired, the check kept retrying and spent the other vendor's money each round; it now stops and waits for me. Limits: 19 jobs, one machine, one person, and only three jobs went through cross-vendor review; four of nine stages work only in part and one has not started. Review by another vendor lowers the risk without removing it. |
 | **Tools** | n8n · Langfuse · Docker · MCP · Claude Code |
 
-> A fuller write-up of this project (design notes, diagrams, data and selected code) comes with my job applications, or [ask me for it](https://invite.evanh.dev/request/).
+> [!IMPORTANT]
+> **Want the full project materials?** Design notes, diagrams, data and selected code. If you have my résumé, click “Project notes” in it to read them; or leave your email and I'll open them for you.
+>
+> [![Ask for the materials](https://img.shields.io/badge/Ask%20for%20the%20materials-f0b44c?style=for-the-badge)](https://invite.evanh.dev/request/) [![Already have access? Sign in →](https://img.shields.io/badge/Already%20have%20access%3F%20Sign%20in%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/t5/)
 
 ## Abstract
 
