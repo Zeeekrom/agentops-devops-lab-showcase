@@ -246,7 +246,7 @@ The day starts and ends on this page. In the morning it lists what was left last
 
 Since 20 December 2026, Claude Code, Codex and Antigravity each have a tab on this page and are read separately; content from the last two is never given to a model. Projects keep a fixed place, and a project's name opens the conversation it is currently using. Every problem the person reported became a test that the readers for all three tools must pass.
 
-On 21 December a card was added that records a daily reading log for another project. The data, the queue order and the daily limit stay in that project's own script; the board only reads it and calls it, and keeps no copy. When the limit refuses a tick, the board shows the script's words as they are. That way the two cannot drift apart.
+On 21 December a card was added that records a daily study log for another project (files imported, podcasts listened to). The data, the queue order and the daily limit stay in that project's own script; the board only reads it and calls it, and keeps no copy, so the two cannot drift apart. That evening the owner thought a second click did nothing; in fact the daily limit had refused it, and the refusal was printed at the top of the card, out of view while scrolled down. Now every click result shows at the bottom of the window, and a button that is bound to be refused is greyed out with the reason.
 
 ## 6 Findings
 
